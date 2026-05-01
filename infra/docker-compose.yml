@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: mythbound-postgres
+    environment:
+      POSTGRES_DB: mythbound
+      POSTGRES_USER: mythbound
+      POSTGRES_PASSWORD: mythbound
+    ports:
+      - "5432:5432"
+    volumes:
+      - mythbound-postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U mythbound -d mythbound"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  mythbound-postgres:
+

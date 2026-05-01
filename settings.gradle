@@ -1,0 +1,3 @@
+rootProject.name = 'mythbound-atlas'
+include 'backend'
+
